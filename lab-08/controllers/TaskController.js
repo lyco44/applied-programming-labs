@@ -18,7 +18,7 @@ async function getTasksByStatus(status) {
 }
 
 async function updateTask(id, updateData) {
-  return Task.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+  return Task.findByIdAndUpdate(id, updateData, { returnDocument: 'after', runValidators: true });
 }
 
 async function markAsCompleted(id) {

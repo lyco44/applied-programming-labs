@@ -39,7 +39,7 @@ app.put('/api/tasks/:id', async (req, res) => {
     return res.status(400).json({ error: 'Поле completed має бути true або false.' });
   }
   const task = await Task.findOneAndUpdate(
-    { _id: id, userId: req.userId }, { completed: req.body.completed }, { new: true },
+    { _id: id, userId: req.userId }, { completed: req.body.completed }, { returnDocument: 'after' },
   );
   if (!task) return res.status(404).json({ error: 'Справу не знайдено.' });
   res.json(task);
