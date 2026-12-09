@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оновлення сесії</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Оновлення сесії</h1>
+    <p>Увійдіть, дочекайтеся завершення дії access-токена та відкрийте профіль.</p>
+    <form id="login">
+      <label>Електронна пошта
+        <input type="email" name="email" value="demo@example.test" autocomplete="username" required>
+      </label>
+      <label>Пароль
+        <input type="password" name="password" value="Demo-pass-20!" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Увійти</button>
+    </form>
+    <section aria-label="Сесія">
+      <div class="actions">
+        <button id="profile" type="button">Відкрити профіль</button>
+        <button id="refresh" type="button">Оновити сесію</button>
+        <button id="logout" type="button">Вийти</button>
+      </div>
+      <p id="status" role="status">Сесію не відкрито.</p>
+      <p id="expiry"></p>
+    </section>
+    <section aria-labelledby="journal">
+      <h2 id="journal">Журнал запитів</h2>
+      <ol id="requests" aria-live="polite"></ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "individual-20-refresh-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демонстрація продовження сесії за допомогою refresh-токена",
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "node --env-file-if-exists=.env demo.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
