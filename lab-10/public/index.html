@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чат</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Чат</h1>
+    <form id="join">
+      <label for="name">Ім’я</label>
+      <div class="row">
+        <input id="name" maxlength="24" required autocomplete="off">
+        <button>Приєднатись</button>
+      </div>
+    </form>
+    <p id="status" role="status">Не підключено</p>
+    <ul id="messages" role="log" aria-label="Повідомлення чату"></ul>
+    <form id="send">
+      <label for="text">Повідомлення</label>
+      <div class="row">
+        <input id="text" maxlength="400" required disabled autocomplete="off">
+        <button id="send-button" disabled>Надіслати</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

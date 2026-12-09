@@ -1,0 +1,18 @@
+extends layout
+
+block title
+  title Мої справи
+
+block content
+  h1 Список справ
+  ul.tasks
+    each task in tasks
+      li
+        if task.completed
+          del= task.title
+          span.status Виконано
+        else
+          span= task.title
+          span.status У роботі
+    else
+      li Список порожній

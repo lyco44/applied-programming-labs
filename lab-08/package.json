@@ -1,0 +1,6 @@
+{
+  "name": "lab-08-mongoose-tasks",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "dotenv": "^17.3.1", "mongoose": "^9.2.0" }
+}

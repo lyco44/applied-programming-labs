@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ПЗ № 8. Список справ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Список справ</h1>
+    <p>На цій сторінці справи зберігаються у браузері. Перевірка CRUD з MongoDB і код Mongoose є в каталозі ПЗ № 8.</p>
+    <form id="task-form">
+      <label for="title">Назва справи</label>
+      <div class="controls">
+        <input id="title" required maxlength="100" autocomplete="off">
+        <button>Додати</button>
+      </div>
+    </form>
+    <p id="summary" aria-live="polite"></p>
+    <ul id="tasks"></ul>
+    <a href="https://github.com/lyco44/applied-programming-labs/tree/main/lab-08">Код ПЗ № 8 на GitHub</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf2f7;
+  color: #243145;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  width: min(640px, calc(100% - 32px));
+  margin: 56px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #d5dee9;
+  border-radius: 12px;
+}
+h1 { margin: 0 0 18px; }
+.tasks { list-style: none; padding: 0; }
+.tasks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e6ed;
+  overflow-wrap: anywhere;
+}
+.status { color: #51647b; font-size: .88rem; white-space: nowrap; }
+del { color: #53667b; }

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог користувачів JSONPlaceholder з фільтром за містом.">
+  <title>Каталог користувачів | Практичне завдання № 3</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172e29;
+      background: #f1f5f2;
+      --muted: #4c635c;
+      --line: #dae5df;
+      --accent: #17634c;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+
+    .container {
+      width: min(52rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .hero {
+      padding: 2.5rem 0 3.75rem;
+      background: linear-gradient(120deg, #122f29, #194d3e);
+      color: #fff;
+    }
+
+    .lab {
+      margin: 0 0 .55rem;
+      color: #b8e7d2;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0 0 .65rem;
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .source {
+      color: #e1f4eb;
+      font-size: .875rem;
+      text-underline-offset: .2em;
+    }
+
+    .directory {
+      margin-block: -1.5rem 2.5rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 8px 24px #183b2910;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .city-control { width: min(15rem, 100%); }
+
+    label {
+      display: block;
+      margin-bottom: .35rem;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    select, button {
+      min-height: 2.75rem;
+      padding: .5rem .75rem;
+      border: 1px solid #91a99e;
+      border-radius: .55rem;
+      font: inherit;
+    }
+
+    select {
+      width: 100%;
+      background: #fff;
+      color: inherit;
+    }
+
+    select:disabled {
+      background: #f1f5f2;
+      color: var(--muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid #197d5d;
+      outline-offset: 3px;
+    }
+
+    .source:focus-visible { outline-color: #b8e7d2; }
+
+    .status {
+      margin: 0 0 .65rem;
+      color: var(--muted);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status:empty { margin: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: .65rem 1.5rem;
+      border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: #f5f8f6;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    th:nth-child(2) { width: 35%; }
+
+    .order {
+      margin-inline-start: .4rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .user-name { display: block; font-weight: 650; }
+
+    .user-email {
+      display: block;
+      margin-top: .15rem;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .error {
+      margin: 0 1.5rem 1.5rem;
+      padding: .9rem 1rem;
+      border-left: 3px solid #a13e35;
+      border-radius: .4rem;
+      background: #fdf3f0;
+      color: #722c25;
+    }
+
+    .error p { margin: 0 0 .75rem; }
+
+    button {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover { background: #104f3b; }
+
+    @media (max-width: 40rem) {
+      .hero { padding-top: 1.75rem; }
+      .toolbar { display: grid; gap: .7rem; }
+      .toolbar, th, td { padding-inline: .75rem; }
+      .status { margin: 0; }
+      .error { margin-inline: .75rem; }
+      th:nth-child(2) { width: 42%; }
+      .user-city { font-size: .875rem; }
+      .user-email { font-size: .8125rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="lab">Практичне завдання № 3</p>
+      <h1>Каталог користувачів</h1>
+      <a class="source" href="https://jsonplaceholder.typicode.com/users">Дані з JSONPlaceholder</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="directory" aria-label="Список користувачів">
+      <div class="toolbar">
+        <div class="city-control">
+          <label for="city-filter">Місто</label>
+          <select id="city-filter" disabled>
+            <option value="">Усі міста</option>
+          </select>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+
+      <noscript>
+        <p class="error">Увімкніть JavaScript, щоб завантажити список користувачів.</p>
+      </noscript>
+
+      <div class="error" id="error-panel" hidden>
+        <p id="error-message" role="alert"></p>
+        <button id="retry" type="button">Спробувати ще раз</button>
+      </div>
+
+      <table id="users-table" aria-label="Користувачі JSONPlaceholder" hidden>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">Ім’я <span class="order" aria-hidden="true">A–Z</span></th>
+            <th scope="col">Місто</th>
+          </tr>
+        </thead>
+        <tbody id="user-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="user-row">
+    <tr>
+      <td>
+        <span class="user-name"></span>
+        <span class="user-email"></span>
+      </td>
+      <td class="user-city"></td>
+    </tr>
+  </template>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

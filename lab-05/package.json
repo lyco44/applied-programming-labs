@@ -1,0 +1,6 @@
+{
+  "name": "lab-05-todo-pug",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.2.1", "pug": "^3.0.3" }
+}

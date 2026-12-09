@@ -1,0 +1,6 @@
+{
+  "name": "lab-06-todo-joi",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.2.1", "joi": "^18.0.2", "pug": "^3.0.3" }
+}

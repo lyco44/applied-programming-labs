@@ -1,0 +1,6 @@
+{
+  "name": "lab-07-mongo-setup",
+  "private": true,
+  "scripts": { "start": "node mongo_setup.js", "check": "node mongoose-check.js" },
+  "dependencies": { "mongodb": "^7.1.0", "mongoose": "^9.2.0" }
+}

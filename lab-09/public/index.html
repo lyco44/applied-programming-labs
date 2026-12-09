@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мої справи</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Мої справи</h1>
+    <form id="auth-form">
+      <label>Ім’я для реєстрації <input name="username" autocomplete="username"></label>
+      <label>Електронна пошта <input name="email" type="email" required></label>
+      <label>Пароль <input name="password" type="password" required></label>
+      <div class="buttons">
+        <button value="login">Увійти</button>
+        <button value="register">Зареєструватися</button>
+      </div>
+    </form>
+    <p id="message" role="status"></p>
+    <section id="workspace" hidden>
+      <form id="task-form">
+        <label>Нова справа <input name="title" required minlength="3" maxlength="100"></label>
+        <button>Додати</button>
+      </form>
+      <ul id="tasks"></ul>
+      <button id="logout" type="button">Вийти</button>
+    </section>
+  </main>
+</body>
+</html>

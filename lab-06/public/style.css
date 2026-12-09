@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf2f7;
+  color: #243145;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  width: min(640px, calc(100% - 32px));
+  margin: 56px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #d5dee9;
+  border-radius: 12px;
+}
+h1 { margin: 0 0 18px; }
+label { display: block; margin-bottom: 4px; }
+.form-row, .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+input, button { font: inherit; padding: 7px 11px; border: 1px solid #afbed1; border-radius: 5px; }
+input { flex: 1; min-width: 150px; }
+button { background: #eef4fa; color: #254a72; cursor: pointer; }
+.form-row button { background: #245e91; color: white; }
+#message { min-height: 1.5em; margin: 8px 0; }
+.error { color: #a02c34; }
+.success { color: #21633b; }
+.tasks { list-style: none; padding: 0; }
+.tasks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e6ed;
+  overflow-wrap: anywhere;
+}
+del { color: #53667b; }

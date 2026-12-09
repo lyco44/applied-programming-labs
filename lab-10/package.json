@@ -1,0 +1,6 @@
+{
+  "name": "lab-10-websocket-chat",
+  "private": true,
+  "scripts": { "start": "node server.js", "demo": "node demo.js" },
+  "dependencies": { "express": "^5.2.1", "ws": "^8.19.0" }
+}

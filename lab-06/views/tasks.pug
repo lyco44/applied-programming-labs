@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  h1 Список справ
+  form#task-form
+    label(for='title') Нова справа
+    .form-row
+      input#title(name='title' placeholder='Назва справи' autocomplete='off')
+      button(type='submit') Додати
+  p#message(role='status')
+  ul#tasks.tasks
+    each task in tasks
+      li(data-id=task.id)
+        if task.completed
+          del= task.title
+        else
+          span= task.title
+        .buttons
+          button(type='button' data-method='PUT')= task.completed ? 'Повернути' : 'Виконати'
+          button(type='button' data-method='DELETE') Видалити
